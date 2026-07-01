@@ -1,57 +1,47 @@
-# Shelter CSV Import and Report Starter
+# Shelter CSV Import and Report
 
-Starter project for M4 practical task: Collections, Files, and Streams.
+Java application for processing shelter intake data from CSV, validating records, storing them in collections, performing analytics using streams, and generating a structured report.
 
-## Task
-Build a small Java application that:
-1. Parses and validates shelter intake CSV rows.
-2. Stores valid data in suitable collections.
-3. Uses stream pipelines to compute report metrics.
-4. Exports output/upload-report.txt in the required format.
+## Overview
 
-## What is included
-- Compile-safe project skeleton with TODO markers for Steps 1-4.
-- Sample intake file with 30+ rows, including intentionally invalid rows.
-- Output folder scaffold and optional processed-files registry placeholder.
-- SLF4J logging dependencies.
+This project reads shelter intake data from a CSV file, validates each row, stores valid records in memory, and generates a statistical report based on the processed data.
 
-## Project structure
-- src/main/java/lv/bootcamp/shelter/model/Animal.java
-- src/main/java/lv/bootcamp/shelter/service/CsvImportService.java
-- src/main/java/lv/bootcamp/shelter/service/ShelterAnalyticsService.java
-- src/main/java/lv/bootcamp/shelter/service/ReportExportService.java
-- src/main/resources/data/intake.csv
-- output/processed-files.txt
+The application demonstrates:
 
-## Run commands
-Use Maven wrapper (recommended):
-- Windows: ./mvnw.cmd test
-- Windows: ./mvnw.cmd exec:java
-- macOS/Linux: ./mvnw test
-- macOS/Linux: ./mvnw exec:java
+- CSV parsing and validation
+- Java Collections usage
+- Stream-based data processing
+- File I/O operations
+- Clean service-based architecture
 
-## Required behavior checklist
-- Skip malformed rows and log warnings with SLF4J.
-- Accept blank age as unknown.
-- Reject non-numeric age values.
-- Parse date format dd.MM.yyyy.
-- Build collections:
-  - List<Animal> allAnimals
-  - Set<String> uniqueSpecies
-  - Map<String, List<Animal>> animalsBySpecies
-  - List<String> animalsNeedingVetInput
-- Report includes:
-  - total imported and total skipped
-  - unique species list
-  - per-species totals and vaccinated counts
+## Features
+
+### Data Import
+- Parses shelter intake CSV file
+- Validates each row before processing
+- Skips malformed entries with SLF4J warning logs
+- Handles blank age as unknown
+- Rejects non-numeric age values
+- Parses date format: dd.MM.yyyy
+
+### Data Storage
+The application builds and uses:
+
+- List of all animals
+- Set of unique species
+- Map of animals grouped by species
+- List of animals requiring vet input
+
+### Analytics
+Using Java Streams, the application calculates:
+
+- Total imported and skipped records
+- Unique species list
+- Per-species statistics:
+  - total animals
+  - vaccinated count
   - oldest animal per species (excluding unknown ages)
-  - needs-vet-input line in format name(species)
+- Animals requiring vet attention
 
-## Stretch goals
-- Sort report sections alphabetically by species.
-- Use Optional for missing ages.
-- Add JSON summary export.
-- Process multiple CSV files with Files.walk().
-- Write unique timestamped report filenames.
-- Persist processed input filenames and skip duplicates.
-- Include invalid row numbers in report.
+### Report Generation
+Generates output file:
